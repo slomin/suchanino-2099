@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#5f7059">
+  <meta name="color-scheme" content="dark">
+  <title>Suchanino 2099</title>
+  <meta name="description" content="22 października 2026 roku wszyscy mieszkańcy Suchanina wyszli z domów. Nikt nie wie, dlaczego. Siedemdziesiąt trzy lata później wracasz tam z aparatem.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='9' fill='%23a7aaa5'/%3E%3Crect x='10' y='10' width='44' height='18' rx='2' fill='%231c0605'/%3E%3Cpath d='M17 14v10M25 14v10M33 14v10M41 14v10M47 14v10' stroke='%23ff4526' stroke-width='3'/%3E%3Cg fill='%233c4240'%3E%3Ccircle cx='18' cy='42' r='6'/%3E%3Ccircle cx='46' cy='42' r='6'/%3E%3C/g%3E%3C/svg%3E">
+  <style>:root{--plaster:#d6cfb8;--oil:#64745c;--oil-dark:#4c5a47;--steel:#a9aca7;--paper:#ebe5d2;--ink:#23241f;--pen:#2c3f8c;--stamp:#b2332a;--led:#ff4526;--light:#f0ecdc;--numeral:"Sofia Sans Extra Condensed", "Arial Narrow", "Helvetica Neue", sans-serif;--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .1 0 0 0 0 .08 0 0 0 .3 -.06'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23f)'/%3E%3C/svg%3E")}html,body{background:var(--oil-dark);height:100%;margin:0;overflow:hidden}#game{--in-left:env(safe-area-inset-left,0px);--in-top:env(safe-area-inset-top,0px);--in-right:env(safe-area-inset-right,0px);--in-bottom:env(safe-area-inset-bottom,0px);position:fixed;inset:0;container:game/size}html.turned #game{--in-left:env(safe-area-inset-top,0px);--in-top:env(safe-area-inset-right,0px);--in-right:env(safe-area-inset-bottom,0px);--in-bottom:env(safe-area-inset-left,0px);width:100dvh;height:100dvw;inset:50% auto auto 50%;transform:translate(-50%,-50%)rotate(90deg)}#world{touch-action:none;outline:none;width:100%;height:100%;display:block;position:absolute;inset:0}.panel{color:var(--ink);background:linear-gradient(100deg,#b9bcb7,#a2a5a0 38%,#b3b6b1 62%,#989b96);border-radius:7px;position:relative;box-shadow:inset 0 1px #d8dbd6,inset 0 -2px 3px #282c2880,0 2px 1px #14181280,0 14px 26px #0e120c6b}.panel:before{content:"";border-radius:inherit;opacity:.5;pointer-events:none;background:repeating-linear-gradient(90deg,#ffffff0f 0 1px,#0000 1px 3px),radial-gradient(circle at 12px 12px,#5c605b 3.2px,#0000 3.8px),radial-gradient(circle at calc(100% - 12px) 12px,#5c605b 3.2px,#0000 3.8px),radial-gradient(circle at 12px calc(100% - 12px),#5c605b 3.2px,#0000 3.8px),radial-gradient(circle at calc(100% - 12px) calc(100% - 12px),#5c605b 3.2px,#0000 3.8px);position:absolute;inset:0}.led{background:#1a0605;border-radius:4px;justify-content:center;gap:.09em;padding:.13em .2em .12em;font-size:84px;line-height:0;display:flex;box-shadow:inset 0 3px 8px #000,0 1px #cfd2cd}.led svg{width:.58em;height:1em;transform:skew(-5deg)}.led polygon{fill:#331110}.led .on{fill:var(--led);filter:drop-shadow(0 0 5px #ff3c1ebf)}#loader{z-index:9;background:var(--grain), linear-gradient(var(--plaster) 0 38%, #3d473a 38% calc(38% + 5px), var(--oil) calc(38% + 5px));color:var(--light);text-align:center;place-content:center;justify-items:center;gap:30px;font:400 18px/1.5 PT Sans,Helvetica Neue,Arial,sans-serif;transition:opacity 1.1s .25s;display:grid;position:absolute;inset:0}#loader.done{opacity:0;pointer-events:none}#loader .panel{padding:30px 34px}#loading{max-width:46ch;min-height:1.5em;margin:0}</style>
+  <script type="module" crossorigin src="./assets/index-DDFPR-8x.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-VyZ0xdFx.css">
+</head>
+<body>
+  <main id="game">
+    <canvas id="world" tabindex="0" aria-label="Spacer po opuszczonym Suchaninie"></canvas>
+    <div id="hud" hidden>
+      <i id="dot"></i>
+      <button id="prompt" hidden><kbd>E</kbd><span></span></button>
+      <p id="hint"><kbd class="keys">R</kbd>Naciągnij film</p>
+      <img id="ghost" alt="" aria-hidden="true">
+      <div id="finder" hidden aria-hidden="true">
+        <svg viewBox="0 0 300 200" preserveAspectRatio="none"><path d="M8 40V8h32M260 8h32v32M292 160v32h-32M40 192H8v-32"/></svg>
+        <p id="meter"></p>
+        <div id="readout"><span id="r-stock"></span><span id="r-lens"></span><span id="r-aperture"></span><span id="r-bias"></span><span id="r-flash"></span><span id="r-count"></span></div>
+      </div>
+      <div id="touch" hidden>
+        <i id="stick" aria-hidden="true"></i>
+        <button data-act="escape" aria-label="Przerwa">❚❚</button>
+        <button data-act="notebook" aria-label="Zeszyt"><svg viewBox="0 0 24 24"><path d="M5 3h13v18H5zM8 3v18M11 8h4M11 12h4"/></svg></button>
+        <button data-act="map" aria-label="Widok z góry"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg></button>
+        <button data-act="bag" aria-label="Plecak"><svg viewBox="0 0 24 24"><path d="M6 21V10a6 6 0 0 1 12 0v11zM9 5V3h6v2M8.5 21v-7h7v7M6 13H3.5v6H6M18 13h2.5v6H18"/></svg></button>
+        <button data-act="year" aria-label="Zmień rok"><span class="to-past">2026</span><span class="to-now">2099</span></button>
+        <button data-act="torch" aria-label="Latarka"><svg viewBox="0 0 24 24"><path d="M7 4h10v4l-2 3v10H9V11L7 8zM7 8h10"/></svg></button>
+        <button data-act="raise" aria-label="Podnieś lub opuść aparat"><svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg></button>
+        <button data-act="closer" class="lens" aria-label="Przybliż">+</button>
+        <button data-act="wider" class="lens" aria-label="Oddal">−</button>
+        <button data-act="shoot" class="release lens" aria-label="Zrób zdjęcie"></button>
+      </div>
+    </div>
+    <div id="curtain" aria-hidden="true"></div>
+    <p id="line" role="status"></p>
+    <p id="sound" role="status"></p>
+
+    <section id="menu" class="screen" hidden aria-labelledby="title">
+      <h1 id="title">Suchanino</h1>
+      <div id="closing" aria-hidden="true">Suchanino</div>
+      <div id="now" class="led" aria-hidden="true"></div>
+      <div id="telling" aria-hidden="true"><p id="caption"><span></span></p><p id="place"></p></div>
+      <div class="panel">
+        <div class="led" role="img" aria-label="2099"></div>
+        <div class="grille" aria-hidden="true"></div>
+        <nav aria-label="Menu główne">
+          <ul class="names" data-list="main">
+            <li hidden><button id="continue"><b>Wracam</b></button></li>
+            <li><button id="new"><b>Nowa gra</b></button></li>
+            <li><button id="show"><b>Pokaz</b></button></li>
+            <li><button data-open="options"><b>Ustawienia</b></button></li>
+            <li><button data-open="credits"><b>O grze</b></button></li>
+          </ul>
+          <ul class="names" data-list="starts" hidden aria-label="Skąd zaczynasz?">
+            <li><button data-start="otwarta"><b>Otwarta 2</b></button></li>
+            <li><button data-start="kurpinskiego"><b>Kurpińskiego 12</b></button></li>
+            <li><button data-start="szkola"><b>Szkoła nr 43</b></button></li>
+            <li><button id="starts-back"><b>Wróć</b></button></li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+
+    <section id="demo" class="screen" hidden aria-label="Pokaz">
+      <h2 id="demo-title">Suchanino 2099</h2>
+      <p id="demo-place"></p>
+      <p id="demo-year"></p>
+      <footer><button id="demo-back">Poprzednie ujęcie</button><button id="demo-on">Następne ujęcie</button><button id="demo-close">Zakończ pokaz</button></footer>
+    </section>
+
+    <section id="pause" class="screen" hidden aria-labelledby="paused">
+      <div class="sheet slip">
+        <h2 id="paused">Przerwa</h2>
+        <nav aria-label="Menu przerwy" class="penned">
+          <button id="resume">Idę dalej</button>
+          <button id="open-book">Zeszyt i mapa</button>
+          <button id="open-map">Widok z góry</button>
+          <button id="open-bag">Plecak</button>
+          <button data-open="options">Ustawienia</button>
+          <button id="quit">Menu główne</button>
+        </nav>
+        <div class="film" aria-label="Film w aparacie"></div>
+      </div>
+    </section>
+
+    <section id="options" class="screen" hidden aria-labelledby="options-title">
+      <div class="sheet form">
+      <h2 id="options-title">Ustawienia</h2>
+      <form id="settings">
+        <fieldset><legend>Obraz</legend>
+          <label>Jakość<select name="quality"><option value="phone">Telefon</option><option value="low">Wydajność</option><option value="balanced">Wyważona</option><option value="high">Wysoka</option><option value="ultra">Najwyższa</option></select></label>
+          <label>Pogoda<select name="weather"><option value="changing">Zmienna</option><option value="sun">Tylko słońce</option></select></label>
+          <label>Jasność<input type="range" name="exposure" min="-1" max="1" step="0.1"></label>
+          <label>Pole widzenia<input type="range" name="fov" min="50" max="85" step="1"></label>
+        </fieldset>
+        <fieldset><legend>Aparat i ruch</legend>
+          <label>Podpowiedzi<select name="guidance"><option value="full">Podwójny obraz</option><option value="still">Sama poświata</option><option value="off">Bez pomocy</option></select></label>
+          <label>Szybkość patrzenia<input type="range" name="sensitivity" min="0.3" max="2.5" step="0.1"></label>
+          <label>Kołysanie głowy<input type="range" name="motion" min="0" max="1" step="0.1"></label>
+          <label>Odwróć oś pionową<input type="checkbox" name="invert"></label>
+        </fieldset>
+        <fieldset><legend>Dźwięk</legend>
+          <label>Głośność<input type="range" name="volume" min="0" max="1" step="0.05"></label>
+          <label>Opisy dźwięków<input type="checkbox" name="captions"></label>
+        </fieldset>
+        <fieldset class="thumbs"><legend>Dotyk</legend>
+          <dl>
+            <div><dt>Chodzenie, bieg</dt><dd>Lewy kciuk, im dalej, tym szybciej</dd></div>
+            <div><dt>Patrzenie</dt><dd>Prawy kciuk</dd></div>
+            <div><dt>Użyj, przeczytaj</dt><dd>Stuknij</dd></div>
+          </dl>
+        </fieldset>
+        <fieldset class="keys"><legend>Klawisze</legend>
+          <dl>
+            <div><dt>Ruch, bieg</dt><dd>WASD, Shift</dd></div>
+            <div><dt>Patrzenie</dt><dd>Mysz lub strzałki</dd></div>
+            <div><dt>Kucanie, skok</dt><dd>C, spacja</dd></div>
+            <div><dt>Użyj, przeczytaj</dt><dd>E</dd></div>
+            <div><dt>Zmiana roku</dt><dd>R</dd></div>
+            <div><dt>Latarka</dt><dd>F</dd></div>
+            <div><dt>Widok z góry</dt><dd>M</dd></div>
+            <div><dt>Zeszyt i mapa</dt><dd>N</dd></div>
+            <div><dt>Plecak</dt><dd>Tab lub I</dd></div>
+            <div><dt>Aparat do oka</dt><dd>Prawy przycisk lub Q</dd></div>
+            <div><dt>Zdjęcie</dt><dd>Kliknięcie lub Enter</dd></div>
+            <div><dt>Zbliżenie</dt><dd>Kółko, − i +</dd></div>
+            <div><dt>Przysłona, ekspozycja</dt><dd>T, [ i ]</dd></div>
+            <div><dt>Film, lampa błyskowa</dt><dd>X, B</dd></div>
+          </dl>
+        </fieldset>
+      </form>
+      <div class="penned"><button id="options-back">Wróć</button></div>
+      </div>
+    </section>
+
+    <section id="credits" class="screen" hidden aria-labelledby="credits-title">
+      <div class="sheet slip long">
+        <h2 id="credits-title">O grze</h2>
+        <p>Suchanino zbudowano z prawdziwych danych. Ulice, bloki, schody i drzewa: © autorzy <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, licencja ODbL. Wysokość terenu: Numeryczny Model Terenu GUGiK, pobrany przez <a href="https://mapterhorn.com" target="_blank" rel="noopener">Mapterhorn</a>.</p>
+        <p class="small">Modele aparatu, samochodów, placów zabaw oraz wózków, lady i skrzynek ze sklepów udostępnili ich autorzy na licencji <a href="https://creativecommons.org/licenses/by/4.0/deed.pl" target="_blank" rel="noopener">CC BY 4.0</a>. Zostały uproszczone, przemalowane i postarzone: <a href="https://sketchfab.com/3d-models/zenit-et-free-e1e0856f324b4b58b5521dcae3409d93" target="_blank" rel="noopener">Zenit-ET</a> (Yaroslav Karas); <a href="https://sketchfab.com/3d-models/suzuki-swift-3b872d0c0a3a48bc84ddc25495b602ec" target="_blank" rel="noopener">Suzuki Swift</a> (dhawalgaur17); <a href="https://sketchfab.com/3d-models/milano-95-low-poly-model-122a22d210234596ad23623588d0d166" target="_blank" rel="noopener">Milano ’95</a>, <a href="https://sketchfab.com/3d-models/ace-11-low-poly-model-055ff8a21b8d4d279debca089e2fafcd" target="_blank" rel="noopener">Ace ’11</a>, <a href="https://sketchfab.com/3d-models/kiri-10-low-poly-model-7fd6e15785fa4aa9bfd6e31eb7c97ba6" target="_blank" rel="noopener">Kiri ’10</a> (Daniel Zhabotinsky); <a href="https://sketchfab.com/3d-models/generic-usaeu-station-wagon-c14f271c9d414b8e8d25e7cec3bb44f5" target="_blank" rel="noopener">Generic USA/EU Station wagon</a> (Anserkon); <a href="https://sketchfab.com/3d-models/daewoo-nexiacielo-90006f59fd594d2b95f1469f651491f1" target="_blank" rel="noopener">Daewoo - Nexia Cielo</a> (sMoKi); <a href="https://sketchfab.com/3d-models/fiat-126p-maluch-free-907fe3ed09694c71b6b0e8b001d25d8d" target="_blank" rel="noopener">Fiat 126p Maluch</a> (NETRUNNER_pl); <a href="https://sketchfab.com/3d-models/free-zuk-3d-model-bb4OJb5V4L0hgYjM3vtGvPB7ZMt" target="_blank" rel="noopener">Żuk 3D model</a> (Lionsharp Studios); <a href="https://sketchfab.com/3d-models/mercedes-benz-sprinter-2006-f69de1315bb049c8946d57f6006acd73" target="_blank" rel="noopener">Mercedes Benz Sprinter 2006</a> (Max); <a href="https://sketchfab.com/3d-models/generic-town-bus-14fe03d792914d51b6c6250b393c44fd" target="_blank" rel="noopener">Generic Town Bus</a> (own.guest); <a href="https://sketchfab.com/3d-models/burned-out-cars-701066df6b914fd08318524c7ccd96a7" target="_blank" rel="noopener">Burned-out Cars</a> (Renafox); <a href="https://sketchfab.com/3d-models/abandoned-playground-fee40d7bf3e24de5b694d7aa3486066a" target="_blank" rel="noopener">Abandoned Playground</a>, <a href="https://sketchfab.com/3d-models/abandoned-childrens-slide-11de2b21ec264c0a814ac024c45ab425" target="_blank" rel="noopener">Abandoned children’s slide</a>, <a href="https://sketchfab.com/3d-models/abandoned-carousel-f472e10e4ed54bd5a0871da3ec753fcc" target="_blank" rel="noopener">Abandoned Carousel</a> (sergeilihandristov); <a href="https://sketchfab.com/3d-models/rusty-soviet-slide-ed352ad8725a47c79c786ddc398936ed" target="_blank" rel="noopener">Rusty Soviet Slide</a> (shtran); <a href="https://sketchfab.com/3d-models/rusty-house-satellite-dish-929f056abe02416da19d7b1aa805d235" target="_blank" rel="noopener">Rusty House Satellite Dish</a> (TomasKiniulis); <a href="https://sketchfab.com/3d-models/cc0-garbage-bin-ready-to-unity-hdrp-27ae2319ba184d2588ba015f08058cbc" target="_blank" rel="noopener">Garbage Bin</a> (karlwirbelwind); <a href="https://sketchfab.com/3d-models/shopping-cart-b96f896453b240ae804d0399f1faf027" target="_blank" rel="noopener">Shopping Cart</a> (adrianxy); <a href="https://sketchfab.com/3d-models/canarian-cafe-cake-display-867570f94d654385bb9750248849892b" target="_blank" rel="noopener">Canarian Cafe - cake display</a> (lanzaboy); <a href="https://sketchfab.com/3d-models/crate-of-pears-game-ready-4k-pbr-f4c3ab39ce8b429082a6f0f598e6b2cf" target="_blank" rel="noopener">Crate of Pears</a>, <a href="https://sketchfab.com/3d-models/pepper-crate-game-ready-4k-pbr-690b5725419e4b05938f9a00ce818e78" target="_blank" rel="noopener">Pepper Crate</a> (meerschaumdigital).</p>
+        <p class="small">Sklepy, poczta, stacja i przychodnia stoją tam, gdzie naprawdę. Ich nazwy i znaki należą do właścicieli, a towary na półkach są zmyślone.</p>
+        <p>Szyldy i nazwy sklepów służą tylko pokazaniu prawdziwego miejsca. Ich właściciele nie mają z grą nic wspólnego.</p>
+        <p>Skany przedmiotów, powierzchni i nieba pochodzą z Poly Haven, a liście i część powierzchni z ambientCG (CC0). Grafikę rysuje three.js. Kroje pisma: Sofia Sans, PT Sans, PT Mono i Marck Script.</p>
+        <p>Historia jest zmyślona. Nikt nie wyszedł.</p>
+        <div class="penned"><button id="credits-back">Wróć</button></div>
+      </div>
+    </section>
+
+    <section id="book" class="screen" hidden aria-label="Zeszyt babci">
+      <div class="spread"><article class="page left"></article><article class="page right"></article></div>
+      <footer><button id="page-back">Poprzednia</button><span id="page-number"></span><button id="page-on">Następna</button><button id="book-close">Zamknij</button></footer>
+    </section>
+
+    <section id="bag" class="screen" hidden aria-label="Plecak">
+      <div class="hold" aria-hidden="true"></div>
+      <article class="label" aria-live="polite"><h2></h2><p class="about"></p><p class="clue"></p><p class="hint"></p></article>
+      <nav class="things" aria-label="Rzeczy w plecaku"></nav>
+      <footer><span id="bag-count"></span><span class="how"><span class="mouse">Przeciągnij, żeby obrócić. Kółko przybliża.</span><span class="finger">Obracaj palcem. Dwoma przybliżysz.</span></span><button id="bag-close">Zamknij plecak</button></footer>
+    </section>
+
+    <section id="atlas" class="screen" hidden aria-label="Suchanino z góry">
+      <div class="field" tabindex="-1"></div>
+      <div class="marks"></div>
+      <svg class="north" viewBox="0 0 40 70" aria-label="Północ jest u góry"><path pathLength="1" d="M20 66C19 48 21 30 20 9M8 24C13 18 17 13 20 7c4 5 8 10 13 16"/></svg>
+      <aside class="about" aria-live="polite" hidden></aside>
+      <div class="print" aria-hidden="true"></div>
+      <footer>
+        <span class="height"></span><span class="scale" aria-hidden="true"><i></i><span></span></span>
+        <span class="how"><span class="mouse">Przeciągnij, żeby przesunąć. Kółko myszy przybliża. Kliknij numer.</span><span class="finger">Przesuwaj palcem, dwoma przybliżysz. Stuknij numer.</span></span>
+        <button id="atlas-year">Zmień rok</button><button id="atlas-close">Wróć na ziemię</button>
+      </footer>
+    </section>
+
+    <section id="paper" class="screen" hidden aria-label="Kartka">
+      <article class="note"></article>
+      <footer><span id="paper-count"></span><button id="paper-year">Zmień rok</button><button id="paper-close">Odłóż</button></footer>
+    </section>
+
+    <section id="print" class="screen" hidden aria-label="Odbitka">
+      <figure>
+        <div class="emulsion"><img id="print-now" alt=""><img id="print-then" alt=""></div>
+        <figcaption><span id="print-date"></span><span id="print-under"></span></figcaption>
+      </figure>
+      <button id="print-keep">Wklej do zeszytu</button>
+    </section>
+
+    <section id="end" class="screen" hidden aria-label="Zakończenie">
+      <div id="end-text"></div>
+      <button id="end-close" hidden>Menu główne</button>
+    </section>
+
+    <dialog id="confirm" aria-labelledby="confirm-title">
+      <h2 id="confirm-title">Od nowa?</h2>
+      <p>Osiem klatek znów będzie pustych. Własne zdjęcia zostaną w zeszycie.</p>
+      <form method="dialog" class="penned"><button value="cancel" autofocus>Zostaw</button><button value="new">Nowa gra</button></form>
+    </dialog>
+
+    <div id="loader" role="status">
+      <div class="panel" aria-hidden="true"><div class="led" id="years"></div></div>
+      <p id="loading">Rozkładanie mapy</p>
+    </div>
+  </main>
+  <noscript>Ta gra wymaga JavaScriptu.</noscript>
+</body>
+</html>
